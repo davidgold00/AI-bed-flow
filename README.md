@@ -12,7 +12,7 @@ Halvian Bed Flow is a staff dashboard prototype for the Michigan Ross AI Forum h
 
 ## How the dashboard supports staff
 
-At Halvian, a fictional 320-bed hospital, a patient who needs to be admitted waits a median of **3.5 hours** in the ED for an inpatient bed (national: 2 to 2.5). The bed search starts late, bed status lives on phone calls and a whiteboard, and discharges stall on rides, home care and insurance approvals. While admitted patients hold ED rooms, new arrivals wait longer and some leave without being seen, more often if they are uninsured or on Medicaid/CHIP.
+At Halvian, a fictional 320-bed hospital, a patient who needs to be admitted waits a median of **3.5 hours** in the ED for an inpatient bed (case brief's national comparator: 2 to 2.5 hours). The bed search starts late, bed status lives on phone calls and a whiteboard, and discharges stall on rides, home care and insurance approvals. While admitted patients hold ED rooms, new arrivals wait longer and some leave without being seen, more often if they are uninsured or on Medicaid/CHIP.
 
 Halvian Bed Flow gives staff a head start. Each part addresses one source of delay in the case:
 
@@ -27,7 +27,7 @@ Halvian Bed Flow gives staff a head start. Each part addresses one source of del
 
 The intended effect is to free ED rooms sooner and reduce waits and walkouts without widening gaps by payer. The simulation below estimates what could happen under the stated assumptions; no hospital deployment was evaluated.
 
-**What it could change (a model estimate from a synthetic Halvian calibrated to the case brief, not evidence from a real hospital).** The tool pays for itself if it saves about **6 minutes of boarding per admission**: $500,000 a year / ($350 per bed-hour x 13,600 admissions a year). Across three synthetic years the simulation gives **Cautious** (today's default settings) 10 to 20 minutes per admission, about $0.8M to $1.6M of freed capacity a year (capacity, not cash); **Expected** (plus the bed board) 20 to 30 minutes, $1.6M to $2.4M; and **Full rollout** 35 to 50 minutes, $2.8M to $4.0M. In Cautious and Expected the wait to see a provider falls by 2 to 10 minutes and the share leaving unseen by 0.4 to 1.0 points in the simulated winter quarter (about 300 to 500 fewer walkouts a year in Cautious, from `plan.json`); no payer gap widens. Results are always ranges, rounded outward; the brief's own numbers are exact. It costs $611K over 18 months, inside the $750K budget. Every figure and its source: [docs/NUMBERS.md](docs/NUMBERS.md).
+**What it could change (a model estimate from a synthetic Halvian calibrated to the case brief, not evidence from a real hospital).** The **capacity-value hurdle** is about **6 minutes of boarding per admission**: $500,000 a year / ($350 per bed-hour x 13,600 admissions a year). This is the amount of freed capacity that would match the assumed annual budget at the case's valuation; it is not a demonstrated cash break-even. Across three synthetic years the simulation gives **Cautious** (today's default settings) 10 to 20 minutes per admission, about $0.8M to $1.6M of freed capacity a year (capacity, not cash); **Expected** (plus the bed board) 20 to 30 minutes, $1.6M to $2.4M; and **Full rollout** 35 to 50 minutes, $2.8M to $4.0M. In Cautious and Expected the wait to see a provider falls by 2 to 10 minutes and the share leaving unseen by 0.4 to 1.0 points in the simulated winter quarter (about 300 to 500 fewer walkouts a year in Cautious, from `plan.json`); no payer gap widens. Earlier bed preparation also has a cost: the Cautious scenario holds **700 to 1,000 inpatient bed-hours** idle via reservations in the simulated winter quarter. This is a modeled trade-off, not observed unused capacity. Results are ranges rounded outward across three synthetic runs, not confidence intervals. The proposed 18-month budget is $611K, below the $750K case cap. Every figure and its source: [docs/NUMBERS.md](docs/NUMBERS.md).
 
 ## Run it
 
@@ -66,7 +66,7 @@ ollama pull llama3.2:3b      # about 2 GB, once
 python scripts/run_llm_reader.py   # about 40 minutes: demo-day notes, the stress set and the sealed sample
 ```
 
-The model is Llama 3.2 3B because this Mac has 8 GB of memory. The script times a small batch first and sizes the evaluation sample to finish within an hour.
+Llama 3.2 3B was selected to fit an 8 GB development machine; inference speed depends on hardware. The script times a small batch first and sizes the evaluation sample to finish within an hour.
 
 To rebuild everything from scratch (about 4 minutes): `python scripts/generate_data.py`, `python scripts/validate.py`, then `python scripts/train_models.py`. Run `pytest` and `ruff check .` before committing changes. The first live read after the model has been idle takes about 15 seconds while it loads; later reads take about 4.
 
