@@ -2,7 +2,7 @@
  "caveat": "Model estimate from a synthetic Halvian calibrated to the case brief. It shows which levers matter and how large the payoff could be under stated assumptions. It is not evidence from a real hospital.",
  "break_even": {
   "minutes_per_admission": 6,
-  "explanation": "The tool pays for itself when it saves about 6 minutes per admission: $500,000 a year / ($350 per bed-hour x 13,600 admissions a year) = 0.105 hours, about 6 minutes."
+  "explanation": "The modeled capacity-value break-even is about 6 minutes per admission: $500,000 a year / ($350 per bed-hour x 13,600 admissions a year) = 0.105 hours, about 6 minutes. This values freed capacity, not realized cash savings."
  },
  "scenarios": [
   {

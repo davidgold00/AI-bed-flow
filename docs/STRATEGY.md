@@ -244,7 +244,7 @@ Hiring for the same coverage costs 4.6 times the tool's yearly cost.
 
 ### Break-even and the simulated range (rubric 3.2 and 3.3)
 
-**Break-even: about 6 minutes saved per admission.** The tool pays for itself when it saves about 6 minutes per admission: $500,000 a year / ($350 per bed-hour x 13,600 admissions a year) = 0.105 hours, about 6 minutes.
+**Capacity-value hurdle: about 6 minutes saved per admission.** This values freed capacity against the annual budget, not realized cash savings: $500,000 a year / ($350 per bed-hour x 13,600 admissions a year) = 0.105 hours, about 6 minutes.
 
 *Model estimate from a synthetic Halvian calibrated to the case brief. It shows which levers matter and how large the payoff could be under stated assumptions. It is not evidence from a real hospital.*
 

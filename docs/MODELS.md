@@ -209,7 +209,7 @@ The roadmap makes this a Phase 2 decision taken on pilot data (`docs/STRATEGY.md
 
 **How results are reported.** Never as a single number. Each range is the spread across the three synthetic years, widened outward to round numbers: minutes to the nearest 5, dollars to $0.1M, waits to the nearest minute, walkouts to 0.1 points (`halvian/ranges.py`, written to `models/impact_ranges.json`, the file the app reads). The spread describes simulation variability, not a confidence interval. The case brief's own numbers (3.5 h, 55 min, 4%, $350 per bed-hour) stay exact.
 
-**Break-even first.** The tool pays for itself at about **6 minutes saved per admission**: $500,000 a year / ($350 per bed-hour x 13,600 admissions a year) = 0.105 hours.
+**Capacity-value hurdle first.** Valuing freed capacity at the case rate gives a hurdle of about **6 minutes saved per admission**, not a cash break-even: $500,000 a year / ($350 per bed-hour x 13,600 admissions a year) = 0.105 hours.
 
 | Scenario | Minutes saved per admission | Freed capacity a year (not cash) | Walkout change, simulated winter quarter (pts) | Reserved bed-hours idle, simulated winter quarter |
 |---|---|---|---|---|

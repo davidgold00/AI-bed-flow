@@ -116,10 +116,10 @@ def break_even() -> dict:
     hours = C.ANNUAL_BUDGET / (C.BOARDING_COST_PER_BED_HOUR * C.ED_ADMISSIONS_PER_YEAR)
     minutes = round(hours * 60)
     return {"minutes_per_admission": minutes,
-            "explanation": f"The tool pays for itself when it saves about {minutes} minutes per admission: "
+            "explanation": f"The modeled capacity-value break-even is about {minutes} minutes per admission: "
                            f"${C.ANNUAL_BUDGET:,.0f} a year / (${C.BOARDING_COST_PER_BED_HOUR} per bed-hour x "
                            f"{C.ED_ADMISSIONS_PER_YEAR:,} admissions a year) = {hours:.3f} hours, about "
-                           f"{minutes} minutes."}
+                           f"{minutes} minutes. This values freed capacity, not realized cash savings."}
 
 
 def settings_text() -> dict[str, str]:
